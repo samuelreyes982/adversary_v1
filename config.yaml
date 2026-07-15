@@ -1,0 +1,55 @@
+# adversary_v1 Configuration
+device:
+  serial: null  # null = auto-detect first USB device
+  app_package: "com.yourstartup.streaming"
+  adb_path: "/usr/bin/adb"  # Adjust for your environment
+
+accounts:
+  # Preset accounts - rotated randomly
+  - email: "bot_user1@protonmail.com"
+    password: "secure_pass_1"
+    username: "StreamFan42"
+    
+  - email: "bot_user2@protonmail.com"
+    password: "secure_pass_2"
+    username: "CasualViewer99"
+    
+  - email: "bot_user3@protonmail.com"
+    password: "secure_pass_3" 
+    username: "ChatEnjoyer"
+
+llm:
+  provider: "openai"  # or "anthropic", "local"
+  api_key: "${LLM_API_KEY}"  # Read from environment variable
+  model: "gpt-4o-mini"  # Fast and cheap for chat responses
+  max_tokens: 60
+  temperature: 0.8  # Some randomness to seem human
+
+daily_behavior:
+  min_streams: 8
+  max_streams: 12
+  min_watch_minutes: 5
+  max_watch_minutes: 45
+  min_downtime_minutes: 10
+  max_downtime_minutes: 120
+  schedule_compute_time: "00:00"  # Midnight precomputation
+
+priority_streamers:
+  # These streamers trigger immediate interruption
+  - name: "PopularGamer"
+    stream_url_template: "https://yourplatform.com/{username}"
+    notification_keywords: ["live", "streaming now", "going live"]
+  
+  - name: "TopCreator"
+    stream_url_template: "https://yourplatform.com/{username}"
+    notification_keywords: ["live", "streaming"]
+
+chat_behavior:
+  messages_per_session:
+    min: 2
+    max: 8
+  min_delay_between_messages: 30  # seconds
+  max_delay_between_messages: 300
+  transcription_sample_duration: 15  # seconds of audio to capture for context
+
+stream_pool_url: "data/stream_pool.json"  # Rotating pool of target streams

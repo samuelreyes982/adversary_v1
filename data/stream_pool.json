@@ -1,0 +1,16 @@
+{
+  "streams": [
+    {
+      "url": "https://yourplatform.com/stream/gaming1",
+      "name": "Gaming Stream 1",
+      "chat_enabled": true,
+      "priority": "normal"
+    },
+    {
+      "url": "https://yourplatform.com/stream/music2",
+      "name": "Music Stream 2",
+      "chat_enabled": true,
+      "priority": "normal"
+    }
+  ]
+}
